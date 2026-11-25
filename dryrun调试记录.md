@@ -148,3 +148,280 @@
 [rank0]: RuntimeError: No backend type associated with device type npu
 [ERROR] 2026-11-25-14:14:24 (PID:1656327, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
 ```
+问题3：不支持ep
+```
+[2026-11-25 15:52:57.831354] [DEBUG] [build_dataloader.py:713] [rank:0] 	> Dynamic loader selected: samples=1 token_budget=128 remaining_samples=7 remaining_tokens=679
+[2026-11-25 15:52:57.833376] [DEBUG] [get_batch.py:396] [rank:0] 	> Parallel batch flow: source=online, tp_rank=0/2, cp_rank=0/2, source_owner=True, source_shape=(1, 100), local_shape=(1, 50), global_boundaries=3
+[rank0]:[W1125 15:52:57.719737060 TensorFactories.cpp:423] Warning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (function operator())
+2026-11-25 15:52:59,023 [INFO] hyper_parallel.trainer.runtime.memory_profiler: Memory snapshot dumped to /home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/output/training_demo/memory_snapshot/snapshot_2026-11-25-15-52-58_0.pickle
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank0]:   File "<frozen runpy>", line 88, in _run_code
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/examples/training_demo/train_text.py", line 30, in <module>
+[rank0]:     main()
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/examples/training_demo/train_text.py", line 26, in main
+[rank0]:     trainer.train()
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/runtime/process_recovery.py", line 72, in _run
+[rank0]:     return train(trainer)
+[rank0]:            ^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/text_trainer.py", line 381, in train
+[rank0]:     epoch_exhausted = self._train_epoch(epoch, balanced_loader)
+[rank0]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/text_trainer.py", line 341, in _train_epoch
+[rank0]:     self.train_step(data_iterator)
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/runtime/process_recovery.py", line 95, in _run_step
+[rank0]:     return train_step(trainer, *args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/text_trainer.py", line 296, in train_step
+[rank0]:     loss, loss_dict = self.forward_backward_step(
+[rank0]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/text_trainer.py", line 263, in forward_backward_step
+[rank0]:     loss, loss_dict = self.base.forward_backward_step(model_inputs, loss_inputs)
+[rank0]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/base.py", line 956, in forward_backward_step
+[rank0]:     outputs: ModelOutput = self.model(**micro_batch, use_cache=False)
+[rank0]:                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1881, in _call_impl
+[rank0]:     return inner()
+[rank0]:            ^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1829, in inner
+[rank0]:     result = forward_call(*args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/transformers/utils/generic.py", line 911, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/transformers/models/qwen3_moe/modeling_qwen3_moe.py", line 670, in forward
+[rank0]:     outputs: MoeModelOutputWithPast = self.model(
+[rank0]:                                       ^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/transformers/utils/generic.py", line 1040, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 252, in wrapper
+[rank0]:     outputs = func(self, *args, **kwargs)
+[rank0]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/transformers/models/qwen3_moe/modeling_qwen3_moe.py", line 509, in forward
+[rank0]:     hidden_states = decoder_layer(
+[rank0]:                     ^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/transformers/modeling_layers.py", line 93, in __call__
+[rank0]:     return super().__call__(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1881, in _call_impl
+[rank0]:     return inner()
+[rank0]:            ^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1829, in inner
+[rank0]:     result = forward_call(*args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/transformers/models/qwen3_moe/modeling_qwen3_moe.py", line 351, in forward
+[rank0]:     hidden_states = self.mlp(hidden_states)
+[rank0]:                     ^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/distributed/_builder/forward_rewriter.py", line 677, in local_region_forward
+[rank0]:     output = compute_fn(*args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/transformers/models/qwen3_moe/modeling_qwen3_moe.py", line 285, in forward
+[rank0]:     final_hidden_states = self.experts(hidden_states_reshaped, selected_experts, routing_weights)
+[rank0]:                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1881, in _call_impl
+[rank0]:     return inner()
+[rank0]:            ^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1829, in inner
+[rank0]:     result = forward_call(*args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/modules/moe/grouped_experts/grouped_experts.py", line 466, in forward
+[rank0]:     hidden, counts, weights, send_splits, recv_splits, recv_inverse = self.dispatch(
+[rank0]:                                                                       ^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/modules/moe/grouped_experts/ep/ep_grouped_experts.py", line 107, in dispatch
+[rank0]:     return self.ep_context.dispatch(hidden_states, expert_ids, routing_weights)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/distributed/expert_parallel/ep_context.py", line 248, in dispatch
+[rank0]:     send, receive = self._slot_split_sizes(counts, routing_weights is not None)
+[rank0]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/distributed/expert_parallel/ep_context.py", line 225, in _slot_split_sizes
+[rank0]:     raise ValueError("all EP ranks must agree on whether slot routing_weights are transported")
+[rank0]: ValueError: all EP ranks must agree on whether slot routing_weights are transported
+[ERROR] 2026-11-25-15:52:59 (PID:1671973, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+
+```
+问题4：不支持pp
+```
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/examples/training_demo/train_text.py", line 30, in <module>
+    main()
+  File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/examples/training_demo/train_text.py", line 25, in main
+    trainer = TextTrainer(config)
+              ^^^^^^^^^^^^^^^^^^^
+  File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/runtime/process_recovery.py", line 41, in _construct
+    initialize(trainer, config)
+  File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/text_trainer.py", line 56, in __init__
+    self.base._setup()
+  File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/base.py", line 348, in _setup
+    raise ValueError(
+ValueError: training.backend='fake' supports pp_size == 1 only (got accelerator.pp_size=2). Pipeline-parallel questions need a real distributed run.
+[ERROR] 2026-11-25-15:55:44 (PID:1673028, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+
+```
+问题5：不支持codegen
+```
+2026-11-25 16:09:03,426 [INFO] hyper_parallel.trainer.runtime.memory_profiler: Memory snapshot dumped to /home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/outputs/qwen3_8/fake_run/memory_snapshot/snapshot_2026-11-25-16-09-03_0.pickle
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank0]:   File "<frozen runpy>", line 88, in _run_code
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/scripts/train_lm.py", line 34, in <module>
+[rank0]:     main()
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/scripts/train_lm.py", line 30, in main
+[rank0]:     trainer.train()
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/runtime/process_recovery.py", line 72, in _run
+[rank0]:     return train(trainer)
+[rank0]:            ^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/text_trainer.py", line 381, in train
+[rank0]:     epoch_exhausted = self._train_epoch(epoch, balanced_loader)
+[rank0]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/text_trainer.py", line 341, in _train_epoch
+[rank0]:     self.train_step(data_iterator)
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/runtime/process_recovery.py", line 95, in _run_step
+[rank0]:     return train_step(trainer, *args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/text_trainer.py", line 296, in train_step
+[rank0]:     loss, loss_dict = self.forward_backward_step(
+[rank0]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/text_trainer.py", line 263, in forward_backward_step
+[rank0]:     loss, loss_dict = self.base.forward_backward_step(model_inputs, loss_inputs)
+[rank0]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/base.py", line 956, in forward_backward_step
+[rank0]:     outputs: ModelOutput = self.model(**micro_batch, use_cache=False)
+[rank0]:                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1881, in _call_impl
+[rank0]:     return inner()
+[rank0]:            ^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1829, in inner
+[rank0]:     result = forward_call(*args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/models/qwen3_5/adapter/chunk_loss.py", line 113, in forward
+[rank0]:     return _chunk_loss_forward(model, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/models/qwen3_5/adapter/chunk_loss.py", line 57, in _chunk_loss_forward
+[rank0]:     outputs = model.model(past_key_values=None, use_cache=False, **kwargs)
+[rank0]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/transformers/utils/generic.py", line 1040, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 252, in wrapper
+[rank0]:     outputs = func(self, *args, **kwargs)
+[rank0]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1212, in forward
+[rank0]:     hidden_states = decoder_layer(
+[rank0]:                     ^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/transformers/modeling_layers.py", line 92, in __call__
+[rank0]:     return self._gradient_checkpointing_func(partial(super().__call__, **kwargs), *args)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/_compile.py", line 53, in inner
+[rank0]:     return disable_fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1044, in _fn
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/utils/checkpoint.py", line 496, in checkpoint
+[rank0]:     return CheckpointFunction.apply(function, preserve, *args)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/autograd/function.py", line 581, in apply
+[rank0]:     return super().apply(*args, **kwargs)  # type: ignore[misc]
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/utils/checkpoint.py", line 262, in forward
+[rank0]:     outputs = run_function(*args)
+[rank0]:               ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1881, in _call_impl
+[rank0]:     return inner()
+[rank0]:            ^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1829, in inner
+[rank0]:     result = forward_call(*args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 788, in forward
+[rank0]:     hidden_states = self.linear_attn(
+[rank0]:                     ^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/modules/attention/gated_delta_net/gated_delta_net.py", line 289, in forward
+[rank0]:     return self._forward_training(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/modules/attention/gated_delta_net/gated_delta_net.py", line 309, in _forward_training
+[rank0]:     output = self.execute_attention_pipeline(operands, info)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/modules/attention/gated_delta_net/cp_gated_delta_net.py", line 138, in execute_attention_pipeline
+[rank0]:     mixed = self._convolve_local_heads(mixed, info)
+[rank0]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/modules/attention/gated_delta_net/cp_gated_delta_net.py", line 121, in _convolve_local_heads
+[rank0]:     return fused_causal_conv1d(mixed, weight, bias, backend=self.conv_backend, dilation=conv.dilation[0])
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/functional/linear_attention_convolution.py", line 268, in fused_causal_conv1d
+[rank0]:     output = _triton_convolution(extended, weight, bias, info, offsets, halo is None)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/functional/linear_attention_convolution.py", line 161, in _triton_convolution
+[rank0]:     from fla.modules.conv import causal_conv1d  # pylint: disable=import-outside-toplevel
+[rank0]:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: ModuleNotFoundError: No module named 'fla'
+[ERROR] 2026-11-25-16:09:04 (PID:1679679, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+INFO:hyper_parallel.models._transformers.model_builder:FSDP2Manager: no strategy_config provided; skipping FSDP2 wrap
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+INFO:hyper_parallel.distributed._builder.rule_resolver:plan_overrides: merge into model.layers.23.self_attn (glob '*.self_attn')
+INFO:hyper_parallel.distributed._builder.rule_resolver:plan_overrides: merge into model.layers.7.self_attn (glob '*.self_attn')
+INFO:hyper_parallel.distributed._builder.rule_resolver:plan_overrides: merge into model.layers.15.self_attn (glob '*.self_attn')
+INFO:hyper_parallel.distributed._builder.rule_resolver:plan_overrides: merge into model.layers.27.self_attn (glob '*.self_attn')
+INFO:hyper_parallel.distributed._builder.rule_resolver:plan_overrides: merge into model.layers.11.self_attn (glob '*.self_attn')
+INFO:hyper_parallel.distributed._builder.rule_resolver:plan_overrides: merge into model.layers.31.self_attn (glob '*.self_attn')
+INFO:hyper_parallel.distributed._builder.rule_resolver:plan_overrides: merge into model.layers.19.self_attn (glob '*.self_attn')
+INFO:hyper_parallel.distributed._builder.rule_resolver:plan_overrides: merge into model.layers.3.self_attn (glob '*.self_attn')
+INFO:hyper_parallel.codegen.manager:codegen: generating artifact /home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/models/qwen3_5/generated
+WARNING:hyper_parallel.codegen.cli:codegen: codegen generation failed: codegen: no `self.<attr> = <ctor>(...)` call site found for ['Qwen3_5GatedDeltaNet']; the plan replaced modules of this type, so the replacement cannot be sunk without diverging from the plan
+Traceback (most recent call last):
+  File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/codegen/cli.py", line 48, in main
+    return args.func(args)
+           ^^^^^^^^^^^^^^^
+  File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/codegen/cli.py", line 69, in cmd_generate
+    layout = generate_from_native_build(config, artifact_dir=args.output)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/codegen/build.py", line 52, in generate_from_native_build
+    return _build_and_publish(config, artifact_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/codegen/build.py", line 81, in _build_and_publish
+    raise RuntimeError(
+RuntimeError: codegen generation failed: codegen: no `self.<attr> = <ctor>(...)` call site found for ['Qwen3_5GatedDeltaNet']; the plan replaced modules of this type, so the replacement cannot be sunk without diverging from the plan
+```
