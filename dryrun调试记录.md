@@ -284,32 +284,32 @@ ValueError: training.backend='fake' supports pp_size == 1 only (got accelerator.
 ```
 问题5：不支持codegen
 ```
-2026-11-25 16:09:03,426 [INFO] hyper_parallel.trainer.runtime.memory_profiler: Memory snapshot dumped to /home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/outputs/qwen3_8/fake_run/memory_snapshot/snapshot_2026-11-25-16-09-03_0.pickle
+2026-11-25 16:09:03,426 [INFO] hyper_parallel.trainer.runtime.memory_profiler: Memory snapshot dumped to /home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/outputs/qwen3_8/fake_run/memory_snapshot/snapshot_2026-11-25-16-09-03_0.pickle
 [rank0]: Traceback (most recent call last):
 [rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
 [rank0]:   File "<frozen runpy>", line 88, in _run_code
-[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/scripts/train_lm.py", line 34, in <module>
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/scripts/train_lm.py", line 34, in <module>
 [rank0]:     main()
-[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/scripts/train_lm.py", line 30, in main
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/scripts/train_lm.py", line 30, in main
 [rank0]:     trainer.train()
-[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/runtime/process_recovery.py", line 72, in _run
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/runtime/process_recovery.py", line 72, in _run
 [rank0]:     return train(trainer)
 [rank0]:            ^^^^^^^^^^^^^^
-[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/text_trainer.py", line 381, in train
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/text_trainer.py", line 381, in train
 [rank0]:     epoch_exhausted = self._train_epoch(epoch, balanced_loader)
 [rank0]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/text_trainer.py", line 341, in _train_epoch
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/text_trainer.py", line 341, in _train_epoch
 [rank0]:     self.train_step(data_iterator)
-[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/runtime/process_recovery.py", line 95, in _run_step
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/runtime/process_recovery.py", line 95, in _run_step
 [rank0]:     return train_step(trainer, *args, **kwargs)
 [rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/text_trainer.py", line 296, in train_step
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/text_trainer.py", line 296, in train_step
 [rank0]:     loss, loss_dict = self.forward_backward_step(
 [rank0]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/text_trainer.py", line 263, in forward_backward_step
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/text_trainer.py", line 263, in forward_backward_step
 [rank0]:     loss, loss_dict = self.base.forward_backward_step(model_inputs, loss_inputs)
 [rank0]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/base.py", line 956, in forward_backward_step
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/trainer/base.py", line 956, in forward_backward_step
 [rank0]:     outputs: ModelOutput = self.model(**micro_batch, use_cache=False)
 [rank0]:                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 [rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
@@ -321,10 +321,10 @@ ValueError: training.backend='fake' supports pp_size == 1 only (got accelerator.
 [rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1829, in inner
 [rank0]:     result = forward_call(*args, **kwargs)
 [rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/models/qwen3_5/adapter/chunk_loss.py", line 113, in forward
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/models/qwen3_5/adapter/chunk_loss.py", line 113, in forward
 [rank0]:     return _chunk_loss_forward(model, **kwargs)
 [rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/models/qwen3_5/adapter/chunk_loss.py", line 57, in _chunk_loss_forward
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/models/qwen3_5/adapter/chunk_loss.py", line 57, in _chunk_loss_forward
 [rank0]:     outputs = model.model(past_key_values=None, use_cache=False, **kwargs)
 [rank0]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 [rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
@@ -378,22 +378,22 @@ ValueError: training.backend='fake' supports pp_size == 1 only (got accelerator.
 [rank0]:   File "/home/miniconda3/envs/hppta/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
 [rank0]:     return forward_call(*args, **kwargs)
 [rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/modules/attention/gated_delta_net/gated_delta_net.py", line 289, in forward
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/modules/attention/gated_delta_net/gated_delta_net.py", line 289, in forward
 [rank0]:     return self._forward_training(*args, **kwargs)
 [rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/modules/attention/gated_delta_net/gated_delta_net.py", line 309, in _forward_training
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/modules/attention/gated_delta_net/gated_delta_net.py", line 309, in _forward_training
 [rank0]:     output = self.execute_attention_pipeline(operands, info)
 [rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/modules/attention/gated_delta_net/cp_gated_delta_net.py", line 138, in execute_attention_pipeline
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/modules/attention/gated_delta_net/cp_gated_delta_net.py", line 138, in execute_attention_pipeline
 [rank0]:     mixed = self._convolve_local_heads(mixed, info)
 [rank0]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/modules/attention/gated_delta_net/cp_gated_delta_net.py", line 121, in _convolve_local_heads
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/modules/attention/gated_delta_net/cp_gated_delta_net.py", line 121, in _convolve_local_heads
 [rank0]:     return fused_causal_conv1d(mixed, weight, bias, backend=self.conv_backend, dilation=conv.dilation[0])
 [rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/functional/linear_attention_convolution.py", line 268, in fused_causal_conv1d
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/functional/linear_attention_convolution.py", line 268, in fused_causal_conv1d
 [rank0]:     output = _triton_convolution(extended, weight, bias, info, offsets, halo is None)
 [rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[rank0]:   File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/functional/linear_attention_convolution.py", line 161, in _triton_convolution
+[rank0]:   File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/components/functional/linear_attention_convolution.py", line 161, in _triton_convolution
 [rank0]:     from fla.modules.conv import causal_conv1d  # pylint: disable=import-outside-toplevel
 [rank0]:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 [rank0]: ModuleNotFoundError: No module named 'fla'
@@ -409,19 +409,19 @@ INFO:hyper_parallel.distributed._builder.rule_resolver:plan_overrides: merge int
 INFO:hyper_parallel.distributed._builder.rule_resolver:plan_overrides: merge into model.layers.31.self_attn (glob '*.self_attn')
 INFO:hyper_parallel.distributed._builder.rule_resolver:plan_overrides: merge into model.layers.19.self_attn (glob '*.self_attn')
 INFO:hyper_parallel.distributed._builder.rule_resolver:plan_overrides: merge into model.layers.3.self_attn (glob '*.self_attn')
-INFO:hyper_parallel.codegen.manager:codegen: generating artifact /home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/models/qwen3_5/generated
+INFO:hyper_parallel.codegen.manager:codegen: generating artifact /home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/models/qwen3_5/generated
 WARNING:hyper_parallel.codegen.cli:codegen: codegen generation failed: codegen: no `self.<attr> = <ctor>(...)` call site found for ['Qwen3_5GatedDeltaNet']; the plan replaced modules of this type, so the replacement cannot be sunk without diverging from the plan
 Traceback (most recent call last):
-  File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/codegen/cli.py", line 48, in main
+  File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/codegen/cli.py", line 48, in main
     return args.func(args)
            ^^^^^^^^^^^^^^^
-  File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/codegen/cli.py", line 69, in cmd_generate
+  File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/codegen/cli.py", line 69, in cmd_generate
     layout = generate_from_native_build(config, artifact_dir=args.output)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/codegen/build.py", line 52, in generate_from_native_build
+  File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/codegen/build.py", line 52, in generate_from_native_build
     return _build_and_publish(config, artifact_dir)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/jenkins/workspace/TDT_deployment/ywx1091684/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/codegen/build.py", line 81, in _build_and_publish
+  File "/home/jenkins/workspace/TDT_deployment/hpPTA/Levi-TL/TL1/hyper-parallel/hyper_parallel/codegen/build.py", line 81, in _build_and_publish
     raise RuntimeError(
 RuntimeError: codegen generation failed: codegen: no `self.<attr> = <ctor>(...)` call site found for ['Qwen3_5GatedDeltaNet']; the plan replaced modules of this type, so the replacement cannot be sunk without diverging from the plan
 ```
